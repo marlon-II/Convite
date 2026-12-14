@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 anos da Ana Júlia</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#1c2d5c;--cetim:#5570ad;--ceu:#a9bbe0;--nevoa:#dbe4f6;--prata:#eef1f8;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 20%,var(--nevoa),var(--ceu) 70%);color:var(--noite);font:500 18px/1.5 'EB Garamond',Georgia,serif;text-align:center}
+main{max-width:460px;margin:auto;padding:0 24px}
+section{padding:56px 0;border-bottom:1px solid var(--prata)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.2}
+h1{font-size:4rem}h2{font-size:2.6rem}
+.num{font-size:11rem;line-height:1;background:linear-gradient(160deg,var(--noite),var(--cetim) 45%,#fff 55%,var(--noite));-webkit-background-clip:text;background-clip:text;color:transparent}
+.anos{font:4rem 'Great Vibes',cursive;margin-top:-30px}
+button,.btn,li img{width:84px;height:84px;object-fit:cover;border-radius:14px;flex:none;background:var(--prata)}
+input,select{font:inherit;border-radius:40px;padding:11px 22px}
+button,.btn{background:var(--noite);color:#fff;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{background:var(--cetim);opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--cetim);text-align:left}
+input,select{width:100%;margin-bottom:12px;border:1px solid var(--cetim);background:var(--prata);color:var(--noite)}
+@media(prefers-reduced-motion:reduce){</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <p>É com muita alegria que convido você para celebrar comigo os meus</p>
+  <div class="num">15</div><div class="anos">anos</div>
+  <h1>Ana Júlia</h1>
+  <p><em>Será uma honra ter você presente nesse momento tão especial da minha vida!</em></p>
+</section>
+<section>
+  <h2>A festa</h2>
+  <p>30/01/2027, às 20h<br>Buffet Encanto Festas<br>Rua das Flores, nº 123, Contagem - MG</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Buffet+Encanto+Festas+Contagem+MG">Ver no mapa</a>
+</section>
+<section>
+  <h2>Sugestões de presentes</h2>
+  <p>São só ideias. Sua presença é o mais importante.</p>
+  <ul id="lista"></ul>
+</section>
+<section>
+  <h2>Confirme sua presença</h2>
+  <p>Responda até 20/01.</p>
+  <input id="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name">
+  <select id="vai" aria-label="Você vai?"><option value="sim">Vou à festa</option><option value="nao">Não poderei ir</option></select>
+  <label for="acomp">Número de acompanhantes</label>
+  <input id="acomp" type="number" min="0" max="10" value="0" aria-label="Quantos acompanhantes" placeholder="Acompanhantes">
+  <button id="ok">Enviar resposta</button>
+  <p id="aviso" role="status"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// Cole aqui a URL do App da Web (termina em /exec)
+const URL_SCRIPT='';
+
+// Para adicionar um presente, copie uma linha e troque os dados
+const presentes=[
+  {nome:'Perfume floral',descricao:'Fragrância suave',imagem:'img/perfume.svg'},
+  {nome:'Bolsa azul',descricao:'Tamanho pequeno',imagem:'img/bolsa.svg'},
+  {nome:'Livro de romance',descricao:'Uma boa história',imagem:'img/livro.svg'}
+];
+function desenhar(itens){
+  $('lista').replaceChildren(...itens.map(p=>{
+    const li=document.createElement('li'),d=document.createElement('div'),t=document.createElement('strong'),s=document.createElement('div');
+    if(p.imagem){const i=document.createElement('img');i.src=p.imagem;i.alt='';i.onerror=()=>i.remove();li.append(i)}
+    t.textContent=p.nome;s.textContent=p.descricao||'';d.append(t,s);li.append(d);
+    return li;
+  }));
+}
+desenhar(presentes);
+
+$('ok').onclick=async()=>{
+  const nome=$('nome').value.trim(),vai=$('vai').value,aviso=$('aviso');
+  if(!nome){aviso.textContent='Escreva seu nome para enviar a resposta.';return}
+  if(!URL_SCRIPT){aviso.textContent='Modo de teste: falta configurar a URL_SCRIPT. Nada foi enviado.';return}
+  $('ok').disabled=true;aviso.textContent='Enviando...';
+  try{
+    const r=await fetch(URL_SCRIPT,{method:'POST',body:JSON.stringify({nome,vai,acompanhantes:$('acomp').value})});
+    if(!(await r.json()).ok)throw 0;
+    aviso.textContent=vai==='sim'?`Presença confirmada, ${nome}!`:`Resposta registrada, ${nome}. Sentiremos sua falta.`;
+  }catch(e){
+    $('ok').disabled=false;
+    aviso.textContent='Não foi possível enviar. Verifique a internet e tente de novo.';
+  }
+};
+</script>
+</body>
+</html>
