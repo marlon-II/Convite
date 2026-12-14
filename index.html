@@ -37,70 +37,12 @@ input,select{width:100%;margin-bottom:12px;border:1px solid var(--cetim);backgro
 </style>
 </head>
 <body>
-<button id="capa" aria-label="Abrir o convite"><i></i><i></i><span><b>Ana Julia</b>Toque para abrir</span></button>
-<main>
-<section class="hero">
-  <p>É com muita alegria que convido você para celebrar comigo os meus</p>
-  <div class="num">15</div><div class="anos">anos</div>
-  <h1>Ana Júlia</h1>
-  <p><em>Será uma honra ter você presente nesse momento tão especial da minha vida!</em></p>
-</section>
-<section>
-  <h2>A festa</h2>
-  <p>30/01/2027, às 20h<br>Buffet Encanto Festas<br>Rua das Flores, nº 123, Contagem - MG</p>
-  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Sal%C3%A3o+Celebrai+Recep%C3%A7%C3%B5es+e+Eventos/@-19.9397924,-44.049237,17z/data=!3m1!4b1!4m6!3m5!1s0xa6959a631ca62f:0x40b8df613b411f73!8m2!3d-19.9397924!4d-44.049237!16s%2Fg%2F11bc70ymdb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D">Ver no mapa</a>
-</section>
-<section>
-  <h2>Sugestões de presentes</h2>
-  <p>São só ideias. Sua presença é o mais importante.</p>
-  <ul id="lista"></ul>
-</section>
-<section>
-  <h2>Confirme sua presença</h2>
-  <p>Responda até 20/01.</p>
-  <input id="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name">
-  <select id="vai" aria-label="Você vai?"><option value="sim">Vou à festa</option><option value="nao">Não poderei ir</option></select>
-  <button id="ok">Enviar resposta</button>
-  <p id="aviso" role="status"></p>
-</section>
-</main>
+<button id="capa" aria-label="Abrir o convite"><i></i><i></i><span><b>Ana Júlia</b>meus 15 anos<br>Toque para abrir</span></button>
 <script>
-const $=id=>document.getElementById(id);
-document.body.style.overflow='hidden';
-$('capa').onclick=()=>{$('capa').classList.add('aberta');document.body.style.overflow='';setTimeout(()=>$('capa').remove(),1500)};
-// Cole aqui a URL do App da Web (termina em /exec)
-const URL_SCRIPT='https://script.google.com/macros/s/AKfycbzEYxC-yF6aUJVJBphTbhI2oyw8PIknCTx35Sk-CJnyE0OBD--4eZLEbKufX-menfsFlA/exec';
-
-const exemplos=[
-  {nome:'Perfume floral',descricao:'Fragrância suave',imagem:'img/perfume.svg'},
-  {nome:'Bolsa azul',descricao:'Tamanho pequeno',imagem:'img/bolsa.svg'},
-  {nome:'Livro de romance',descricao:'Uma boa história',imagem:'img/livro.svg'}
-];
-function desenhar(itens){
-  $('lista').replaceChildren(...itens.map(p=>{
-    const li=document.createElement('li'),d=document.createElement('div'),t=document.createElement('strong'),s=document.createElement('div');
-    if(p.imagem){const i=document.createElement('img');i.src=p.imagem;i.alt='';i.onerror=()=>i.remove();li.append(i)}
-    t.textContent=p.nome;s.textContent=p.descricao||'';d.append(t,s);li.append(d);
-    return li;
-  }));
-}
-desenhar(exemplos);
-if(URL_SCRIPT)fetch(URL_SCRIPT).then(r=>r.json()).then(l=>{if(l.length)desenhar(l)}).catch(()=>{});
-
-$('ok').onclick=async()=>{
-  const nome=$('nome').value.trim(),vai=$('vai').value,aviso=$('aviso');
-  if(!nome){aviso.textContent='Escreva seu nome para enviar a resposta.';return}
-  if(!URL_SCRIPT){aviso.textContent='Modo de teste: falta configurar a URL_SCRIPT. Nada foi enviado.';return}
-  $('ok').disabled=true;aviso.textContent='Enviando...';
-  try{
-    const r=await fetch(URL_SCRIPT,{method:'POST',body:JSON.stringify({nome,vai,acompanhantes:$('acomp').value})});
-    if(!(await r.json()).ok)throw 0;
-    aviso.textContent=vai==='sim'?`Presença confirmada, ${nome}!`:`Resposta registrada, ${nome}. Sentiremos sua falta.`;
-  }catch(e){
-    $('ok').disabled=false;
-    aviso.textContent='Não foi possível enviar. Verifique a internet e tente de novo.';
-  }
-};
+const capa=document.getElementById('capa');
+capa.onclick=()=>{capa.classList.add('aberta');setTimeout(()=>location.href='convite.html',1400)};
+// ao voltar para esta página, fecha as cortinas de novo
+addEventListener('pageshow',()=>capa.classList.remove('aberta'));
 </script>
 </body>
 </html>
